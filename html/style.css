@@ -1,0 +1,633 @@
+/* ═══════════════════════════════════════════════════════════════
+   CATCH-UP KIT — WEEK 1
+   ไฟล์นี้คือ style.css ที่สมบูรณ์แล้ว
+   อ่าน comment ทุก section ก่อน แล้วค่อยเอาไปใช้ต่อ
+═══════════════════════════════════════════════════════════════ */
+
+
+/* ───────────────────────────────────────────────────────────────
+   BASE STYLES — Reset และตั้งค่าพื้นฐาน
+   section นี้ให้ไว้แล้วตั้งแต่ starter template ไม่มีอะไรเปลี่ยน
+──────────────────────────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /*
+    * หมายความว่า "ทุก element ในหน้า"
+    margin: 0 และ padding: 0 ลบ space เริ่มต้นที่ browser เพิ่มให้
+    ทำไมต้องลบ?
+    เพราะแต่ละ browser เพิ่ม margin/padding ต่างกัน
+    ถ้าไม่ reset หน้าเว็บจะดูต่างกันใน Chrome กับ Firefox
+
+    box-sizing: border-box ทำให้การคำนวณขนาดสมเหตุสมผลขึ้น
+    ปกติ: width 200px + padding 20px = 240px จริง (แปลก)
+    box-sizing: border-box: width 200px รวม padding ด้วย = 200px จริง
+  */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /*
+    font-family ระบุหลายชื่อเผื่อไว้ (fallback)
+    browser จะลองใช้ชื่อแรก ถ้าไม่มีในเครื่องก็ลองตัวถัดไป
+    sans-serif ท้ายสุดคือ fallback สุดท้าย — browser เลือก font ให้เอง
+  */
+  background-color: #f5f5f5;
+  color: #333;
+  /*
+    สีตัวอักษรตั้งไว้ที่ body จะ inherit ไปทุก element ลูก
+    ทำไมใช้ #333 ไม่ใช้ #000 (ดำสนิท)?
+    เพราะ #333 (เทาเข้ม) อ่านง่ายกว่าบนพื้นขาว — ตัดกันน้อยกว่า ตาไม่ล้า
+  */
+  line-height: 1.6;
+  /*
+    ระยะห่างระหว่างบรรทัด 1.6 เท่าของขนาด font
+    มาตรฐาน body text คือ 1.5–1.6 — อ่านสบายตาที่สุด
+  */
+}
+
+.container {
+  max-width: 800px;
+  /*
+    max-width ไม่ใช่ width ตายตัว
+    ถ้าหน้าจอแคบกว่า 800px container จะหดตาม
+    ถ้าหน้าจอกว้างกว่า 800px container จะหยุดที่ 800px
+    ทำไม max-width 800px?
+    เพราะข้อความที่กว้างเกิน 700–800px อ่านยาก สายตาต้องกวาดไกล
+  */
+  margin: 0 auto;
+  /*
+    margin: 0 auto ทำให้ container อยู่กลางหน้า
+    0 = ไม่มี margin บน/ล่าง
+    auto = browser แบ่ง space ซ้าย/ขวาเท่าๆ กัน = กลาง
+  */
+  padding: 24px 20px;
+  /*
+    padding: บน/ล่าง ซ้าย/ขวา
+    24px บน/ล่าง = ระยะห่างจากขอบบนและล่าง
+    20px ซ้าย/ขวา = กันเนื้อหาชนขอบจอบนมือถือ
+  */
+}
+
+.hidden {
+  display: none;
+  /*
+    .hidden ซ่อน element โดยสมบูรณ์ — ไม่แสดงและไม่กิน space
+    JavaScript ใช้ class นี้ toggle การซ่อน/แสดงปุ่ม Cancel
+    ทำไมไม่ใช้ visibility: hidden?
+    visibility: hidden ซ่อนแต่ยัง occupy space อยู่ — ทำให้เกิดช่องว่าง
+  */
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   1. HEADER
+──────────────────────────────────────────────────────────────── */
+
+.header {
+  background-color: #00bbff;
+  /*
+    สี indigo เป็น brand color หลักของ app
+    ทำไมใช้สีนี้?
+    สี indigo/purple สื่อถึงความน่าเชื่อถือและความเป็นมืออาชีพ
+    ใช้สอดคล้องกัน (badge, buttons, focus) ทำให้ดู consistent
+  */
+  color: white;
+  padding: 20px 0;
+  /*
+    padding เฉพาะบน/ล่าง, ไม่มีซ้าย/ขวา
+    เพราะ .header-inner ข้างในจะจัดการ padding ซ้าย/ขวาแทน
+  */
+}
+
+.header-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  /*
+    ทำไม header-inner ถึงต้องมี max-width และ margin: 0 auto อีกที?
+    เพราะ .header มีพื้นหลังยืดเต็มจอ
+    แต่ต้องการให้เนื้อหาข้างในจัดกลางแบบเดียวกับ .container
+    ถ้าไม่ทำ ชื่อ app จะชิดซ้ายจอเต็มๆ
+  */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /*
+    display: flex ทำให้ children (title + task-count) เรียงแนวนอน
+    justify-content: space-between ดันให้ชิดซ้ายและขวาสุด
+    align-items: center จัดให้อยู่กลางในแนวตั้ง
+    ผลที่ได้: ชื่อ app ซ้าย, badge ขวา, อยู่แนวเดียวกัน
+  */
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: 700;
+  /*
+    font-weight: 700 = bold
+    ตัวเลข 100–900, 400 = normal, 700 = bold
+  */
+}
+
+.header-subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+  /*
+    opacity: 0.8 ทำให้โปร่งใสเล็กน้อย (80% ทึบแสง)
+    ทำไมไม่ใช้สีที่อ่อนกว่า?
+    เพราะใช้ opacity จะ inherit สีขาวของ parent และทำให้จางลงพอดี
+    ไม่ต้องเลือกโทนสีขาวเองอีก
+  */
+  margin-top: 2px;
+}
+
+.task-count {
+  background-color: rgba(0, 68, 255, 0.63);
+  /*
+    rgba(255, 255, 255, 0.2) = สีขาว โปร่งใส 20%
+    ทำให้ badge ดูเหมือน "frosted glass" บนพื้นสี indigo
+    ทำไมไม่ใช้ background สีขาวทึบ?
+    เพราะจะตัดกันมากเกินไป ดูไม่กลมกล่อม
+  */
+  padding: 8px 16px;
+  border-radius: 20px;
+  /*
+    border-radius: 20px ทำให้มุมมนจนเป็น pill shape
+    ทำไม 20px ไม่ใช่ 8px?
+    เพราะ element สูงประมาณ 36px
+    border-radius ที่มากกว่าครึ่งความสูงจะได้รูป pill
+  */
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.task-count span {
+  font-size: 20px;
+  font-weight: 700;
+  /*
+    ทำให้ตัวเลขใหญ่กว่าข้อความ "งาน" ที่อยู่ข้างๆ
+    เน้นว่าตัวเลขคือข้อมูลสำคัญ
+  */
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   2. FORM SECTION
+──────────────────────────────────────────────────────────────── */
+
+.form-section {
+  background: white;
+  border-radius: 12px;
+  /*
+    border-radius: 12px ทำให้มุมมนดูนุ่มนวลกว่ามุมแหลม
+    12px เป็น value ที่ใช้บ่อยใน modern UI
+  */
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #e5e7eb;
+  /*
+    border สีเทาอ่อนมาก (#e5e7eb)
+    ทำหน้าที่แยก card ออกจากพื้นหลัง #f5f5f5
+    ทำไมไม่ใช้ box-shadow แทน?
+    border เบากว่า ดูสะอาดกว่าสำหรับ UI ที่เรียบง่าย
+  */
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #4f46e5;
+  /*
+    ใช้สีเดียวกับ header เพื่อความ consistent
+    ทำให้ผู้ใช้รู้สึกว่า form นี้เป็นส่วนหลักของ app
+  */
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   3. FORM LAYOUT (ROWS + GROUPS)
+──────────────────────────────────────────────────────────────── */
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  /*
+    display: flex จัด .form-group ภายในให้เรียงแนวนอน
+    gap: 16px ระยะห่างระหว่าง fields
+    ทำไมใช้ gap แทน margin?
+    gap ไม่เพิ่ม space ให้ element แรกหรือสุดท้าย
+    margin-right จะเพิ่ม space ที่ขวาของ element สุดท้ายด้วย — ไม่ต้องการ
+  */
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    /*
+      @media คือ breakpoint — CSS จะใช้ rule นี้เมื่อหน้าจอแคบกว่า 600px
+      flex-direction: column เปลี่ยนจากเรียงแนวนอนเป็นแนวตั้ง
+      ทำไม?
+      มือถือแคบเกินไปสำหรับ 2-3 fields เรียงกัน
+    */
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  /*
+    จัด label + input ในแนวตั้ง (label บน, input ล่าง)
+    ทำไมไม่ให้ label อยู่ข้างซ้ายของ input?
+    เพราะ label บน input ล่างอ่านง่ายกว่า โดยเฉพาะในมือถือ
+  */
+  flex: 1;
+  /*
+    flex: 1 ทำให้ form-group ขยายเต็มพื้นที่ที่มี
+    ถ้า row มี 2 groups ทั้งคู่จะกว้างเท่ากันพอดี
+    ถ้า row มี 3 groups ทั้งสามจะแบ่ง 1/3 เท่าๆ กัน
+  */
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  /*
+    สีเทากลาง (#6b7280) ทำให้ label ไม่แข่งความสนใจกับ input
+    ผู้ใช้ควรมองที่ input หลัก ไม่ใช่ label
+  */
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  /*
+    ทำให้ label เป็นตัวพิมพ์ใหญ่ทั้งหมด
+    ใช้บ่อยใน UI เพื่อแยก label ออกจาก input value ชัดเจน
+  */
+  letter-spacing: 0.5px;
+  /*
+    เพิ่มระยะห่างระหว่างตัวอักษรเล็กน้อย
+    uppercase text อ่านง่ายขึ้นเมื่อมี letter-spacing
+  */
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  /*
+    คั่นด้วย comma เพื่อ apply style เดียวกันกับหลาย selector
+    ทำให้ input, select, textarea ดูเหมือนกัน — consistent
+  */
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  /*
+    font-family: inherit — รับ font จาก parent (body)
+    ทำไมต้องระบุ?
+    เพราะ browser มี default font สำหรับ form elements
+    ที่อาจต่างจาก font ที่ตั้งใน body
+  */
+  transition: border-color 0.2s;
+  /*
+    transition ทำให้การเปลี่ยน border-color ค่อยๆ เปลี่ยนใน 0.2 วินาที
+    ไม่มี transition: border จะกระพริบเปลี่ยนทันที ดูรุนแรงเกินไป
+  */
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  /*
+    ลบ outline สีน้ำเงินของ browser ออก
+    แต่ต้องใส่ visual feedback อื่นแทน — ดูบรรทัดถัดไป
+    ทำไมถึงลบ?
+    เพราะ outline ของ browser ดูไม่สวยและไม่ match กับ style ของเรา
+  */
+  border-color: #4f46e5;
+  /*
+    เปลี่ยน border เป็นสีแบรนด์เมื่อ focus
+    แทน outline ที่เราลบออกไป
+    ผู้ใช้ยังรู้ว่า field ไหนถูก focus อยู่ — accessibility ยังดีอยู่
+  */
+}
+
+.form-group textarea {
+  resize: vertical;
+  /*
+    ผู้ใช้ดึงขอบล่างเพื่อขยาย textarea ได้ แต่ขยายแนวนอนไม่ได้
+    ทำไมไม่ให้ resize ทั้งสองทิศทาง?
+    เพราะถ้าขยายแนวนอนจะทำให้ layout พัง
+  */
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   4. FORM BUTTONS
+──────────────────────────────────────────────────────────────── */
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+button[type="submit"] {
+  /*
+    [type="submit"] คือ attribute selector
+    เลือก button ที่มี type="submit" เท่านั้น
+    ดีกว่าใช้ class เพราะไม่ต้องเพิ่ม class ให้ HTML
+  */
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  /*
+    cursor: pointer เปลี่ยน cursor เป็นรูปมือเมื่อ hover
+    บอกผู้ใช้ว่า element นี้กดได้
+  */
+  transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+  background-color: #4338ca;
+  /*
+    สีเข้มขึ้นเมื่อ hover — feedback ว่ากำลัง hover อยู่
+    ทำไมเข้มขึ้นไม่ใช่จางลง?
+    เข้มขึ้น = active, energetic สื่อว่า "กดได้"
+  */
+}
+
+#cancel-btn {
+  background-color: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  /*
+    ปุ่ม Cancel ดูน้อยกว่าปุ่ม Submit โดยเจตนา
+    ทำไม?
+    เพราะเราต้องการให้ผู้ใช้กด Submit เป็นหลัก
+    ปุ่ม Cancel มีไว้เผื่อต้องการ ไม่ใช่ action หลัก
+    Visual hierarchy ที่ชัดเจนช่วยให้ผู้ใช้ตัดสินใจได้เร็วขึ้น
+  */
+}
+
+#cancel-btn:hover {
+  background-color: #f9fafb;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   5. TASK LIST SECTION
+──────────────────────────────────────────────────────────────── */
+
+.tasks-section {
+  margin-top: 8px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #111827;
+  /*
+    #111827 เข้มกว่า #333 ที่ใช้ทั่วไป
+    ทำให้หัวข้อ section โดดเด่นกว่าข้อความปกติ
+  */
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   6. TASK CARD
+──────────────────────────────────────────────────────────────── */
+
+.task-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.2s;
+  /*
+    transition ทำให้ box-shadow ค่อยๆ ปรากฏตอน hover
+    ไม่มี transition จะกระพริบทันที
+  */
+}
+
+.task-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  /*
+    box-shadow: offset-x offset-y blur spread color
+    0 2px = เงาลงด้านล่าง 2px
+    8px blur = เงาฟุ้ง (blur radius)
+    rgba(0,0,0,0.08) = สีดำ โปร่งใส 92%
+    ผลที่ได้: card ดูลอยขึ้นมาเล็กน้อยตอน hover
+    ทำไมเบามาก (0.08)?
+    เพราะ subtle hover effect ดูเรียบร้อยกว่า shadow เข้มๆ
+  */
+}
+
+.task-card.done {
+  opacity: 0.6;
+  /*
+    task ที่เสร็จแล้วจะจางลง 40%
+    ทำไม?
+    Visual cue ว่างานนี้ไม่ต้องสนใจแล้ว — ลดความสนใจจาก done tasks
+    ยังไม่ลบออก เผื่อผู้ใช้ต้องการดูประวัติ
+  */
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /*
+    align-items: flex-start จัด badges และ buttons ให้ชิดบน
+    ไม่ใช่กึ่งกลาง เพราะถ้า title ยาวหลายบรรทัด buttons ควรอยู่บนสุด
+  */
+  margin-bottom: 8px;
+}
+
+.card-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.card-meta {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 8px;
+  /*
+    ข้อมูลรอง (subject + deadline) ดูเล็กและจางกว่า title
+    ลำดับความสำคัญของข้อมูลชัดเจน: title > meta > note
+  */
+}
+
+.card-note {
+  font-size: 13px;
+  color: #9ca3af;
+  /*
+    จางกว่า meta (#6b7280) อีก เพราะ note เป็นข้อมูลเสริม
+  */
+  font-style: italic;
+  margin-top: 4px;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   7. BADGES (Priority + Status)
+──────────────────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-block;
+  /*
+    inline-block ทำให้ badge อยู่ในบรรทัด (inline)
+    แต่สามารถตั้ง padding และขนาดได้ (block)
+    ถ้าใช้ inline อย่างเดียว padding จะไม่ทำงานถูกต้อง
+  */
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Priority badges */
+.badge-priority-high {
+  background-color: #fee2e2;
+  color: #991b1b;
+  /*
+    สีแดงอ่อน background + สีแดงเข้ม text
+    ทำไมต้องใช้ทั้งสองสีจาก family เดียวกัน?
+    เพราะ contrast ระหว่าง background กับ text ต้องชัดพอที่อ่านได้
+    สีแดงสดบน background ขาวดูดีกว่า แต่บน background แดงอ่อนต้องใช้แดงเข้ม
+  */
+}
+
+.badge-priority-medium {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-priority-low {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* Status badges */
+.badge-status-todo {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  /*
+    สีเทา neutral — "ยังไม่เริ่ม" ไม่มี urgency ไม่มีความสำเร็จ
+    สีเทาสื่อความเป็น default/passive ได้ดี
+  */
+}
+
+.badge-status-inprogress {
+  background-color: #dbeafe;
+  color: #1e40af;
+  /*
+    สีน้ำเงิน สื่อถึงความกระตือรือร้น, กำลังดำเนินการ
+  */
+}
+
+.badge-status-done {
+  background-color: #d1fae5;
+  color: #065f46;
+  /*
+    สีเขียว universal symbol ของความสำเร็จ
+  */
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   8. CARD BUTTONS (Edit + Delete)
+──────────────────────────────────────────────────────────────── */
+
+.btn-edit {
+  background: none;
+  border: 1px solid #d1d5db;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #374151;
+  transition: background-color 0.2s;
+}
+
+.btn-edit:hover {
+  background-color: #f3f4f6;
+}
+
+.btn-delete {
+  background: none;
+  border: 1px solid #fca5a5;
+  /*
+    border สีแดงอ่อน บอก user ว่า action นี้ทำให้ข้อมูลหายได้
+    ทำไมไม่ใช้สีแดงเข้ม?
+    เพราะ delete button ควรดูได้ชัดแต่ไม่ aggressive
+    เราไม่ต้องการให้ผู้ใช้กลัวที่จะใช้ app
+  */
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #dc2626;
+  transition: background-color 0.2s;
+}
+
+.btn-delete:hover {
+  background-color: #fee2e2;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   9. EMPTY STATE
+──────────────────────────────────────────────────────────────── */
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  /*
+    padding ใหญ่ทำให้ empty state ดูเป็น "พื้นที่" ไม่ใช่แค่ข้อความลอยอยู่
+    สร้าง visual breathing room
+  */
+  color: #9ca3af;
+  /*
+    สีจางที่สุดในหน้า เพราะ empty state คือข้อมูล secondary สุด
+  */
+}
+
+.empty-state p {
+  font-size: 16px;
+  margin-top: 8px;
+}
