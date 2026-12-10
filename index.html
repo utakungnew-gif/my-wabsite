@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!--
+  DOCTYPE html บอก browser ว่านี่คือไฟล์ HTML5
+  ต้องมีบรรทัดนี้เสมอเป็นบรรทัดแรกของทุกไฟล์ HTML
+-->
+<html lang="th">
+<!--
+  lang="th" บอก browser ว่าเนื้อหาในหน้านี้เป็นภาษาไทย
+  ช่วยให้ screen reader และ search engine เข้าใจภาษาได้ถูกต้อง
+-->
+
+<head>
+  <!--
+    <head> คือส่วนที่ browser อ่านแต่ผู้ใช้ไม่เห็น
+    ใช้ใส่ข้อมูลเกี่ยวกับหน้าเว็บ เช่น ชื่อหน้า, การเชื่อมต่อ CSS
+  -->
+
+  <meta charset="UTF-8" />
+  <!--
+    charset="UTF-8" ทำให้หน้าเว็บแสดงภาษาไทยได้
+    ถ้าไม่มีบรรทัดนี้ ข้อความภาษาไทยจะแสดงเป็นสัญลักษณ์แปลกๆ
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    viewport ทำให้หน้าเว็บแสดงผลถูกต้องบนมือถือ
+    width=device-width = ความกว้างเท่ากับหน้าจอของอุปกรณ์
+    initial-scale=1.0 = ขนาดเริ่มต้น 100% ไม่ zoom in/out
+  -->
+
+  <title>Study Task Tracker</title>
+  <!--
+    <title> คือข้อความที่แสดงบน browser tab
+    เปลี่ยนเป็นชื่ออื่นได้ตามต้องการ
+  -->
+
+  <link rel="stylesheet" href="style.css" />
+  <!--
+    เชื่อมต่อไฟล์ CSS เข้ากับไฟล์ HTML นี้
+    href="style.css" หมายความว่าไฟล์ style.css อยู่ใน folder เดียวกัน
+    rel="stylesheet" บอก browser ว่าไฟล์นี้คือ CSS
+  -->
+</head>
+
+<body>
+  <!--
+    <body> คือส่วนที่ผู้ใช้มองเห็นบนหน้าเว็บทั้งหมด
+    ทุก element ที่อยากให้แสดงผลต้องอยู่ใน <body>
+  -->
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+    HEADER
+    ใช้ <header> แทน <div> เพราะ browser เข้าใจความหมายได้ดีกว่า
+    (เรียกว่า semantic HTML — ใช้ tag ที่สื่อความหมาย)
+  ══════════════════════════════════════════════════════════════ -->
+  <header class="header">
+    <!--
+      class="header" คือชื่อที่เราตั้งให้ element นี้
+      ใช้ใน CSS เพื่อเลือก element นี้มา style
+      เราตั้งชื่อ class เองได้ — แต่ห้ามมีเว้นวรรค
+    -->
+
+    <div class="header-inner">
+      <!--
+        <div> คือ container ไม่มีความหมายพิเศษ
+        ใช้เมื่อต้องการจัดกลุ่ม elements เพื่อ style หรือ layout
+        ที่นี่ใช้เพื่อจำกัดความกว้างและจัดให้อยู่กลางหน้า
+      -->
+
+      <div>
+        <h1 class="header-title">Study Task Tracker</h1>
+        <!--
+          <h1> คือหัวข้อใหญ่สุดในหน้า — ควรมีแค่อันเดียวต่อหน้า
+          ทำไมใช้ <h1> ไม่ใช้ <p>?
+          เพราะ browser และ search engine รู้ว่านี่คือชื่อหลักของหน้า
+        -->
+
+        <p class="header-subtitle">จัดการงานเรียนของคุณ</p>
+        <!--
+          <p> คือ paragraph ใช้สำหรับข้อความทั่วไป
+        -->
+      </div>
+
+      <div class="task-count">
+        <!--
+          task-count badge ที่มุมขวา
+          ตัวเลขข้างในจะถูก JavaScript อัปเดตทีหลัง (Week 3)
+          ตอนนี้ใส่ 0 ไว้ก่อน
+        -->
+        <span id="task-count">0</span> งาน
+        <!--
+          id="task-count" ต่างจาก class ตรงที่ id ต้องไม่ซ้ำกันในหน้า
+          JavaScript จะใช้ id นี้ค้นหา element เพื่ออัปเดตตัวเลข
+          ทำไมใช้ id ไม่ใช้ class?
+          เพราะมี element นี้แค่อันเดียว และ JavaScript ต้องการหาให้เจอเร็ว
+        -->
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+    MAIN CONTENT
+    <main> บอก browser ว่านี่คือเนื้อหาหลักของหน้า
+    ดีกว่าใช้ <div> เพราะสื่อความหมาย (semantic HTML)
+  ══════════════════════════════════════════════════════════════ -->
+  <main class="container">
+    <!--
+      class="container" ใช้ใน CSS เพื่อจำกัดความกว้าง 800px
+      และจัดให้อยู่กลางหน้า — เหมือนกรอบที่ครอบเนื้อหาทั้งหมด
+    -->
+
+
+    <!-- ───────────────────────────────────────────────────────
+      FORM SECTION
+      <section> ใช้แบ่งหน้าออกเป็นส่วนๆ ที่มีความหมาย
+      ดีกว่า <div> เมื่อเนื้อหามีหัวข้อชัดเจน
+    ──────────────────────────────────────────────────────────── -->
+    <section class="form-section">
+
+      <h2 class="form-title" id="form-title">เพิ่มงานใหม่</h2>
+      <!--
+        id="form-title" — JavaScript จะเปลี่ยนข้อความนี้เป็น "แก้ไขงาน"
+        เมื่อผู้ใช้กดปุ่ม Edit (Week 3)
+        <h2> ใช้เพราะอยู่รองจาก <h1> ในหน้า
+      -->
+
+      <form id="task-form">
+        <!--
+          <form> คือ container สำหรับ input fields ทั้งหมด
+          id="task-form" — JavaScript ใช้ id นี้จับ event ตอน submit
+          ทำไมต้องใช้ <form> ไม่ใช้ <div>?
+          เพราะ <form> มีพฤติกรรมพิเศษ เช่น กด Enter แล้ว submit ได้
+        -->
+
+
+        <!-- ─── Row 1: Title + Subject ─────────────────────── -->
+        <div class="form-row">
+          <!--
+            <div class="form-row"> ใช้จัดให้ fields อยู่แถวเดียวกัน
+            CSS จะตั้ง display: flex ให้ elements ใน row นี้เรียงข้างกัน
+            ทำไมไม่เอาทุก field ไว้ในแถวเดียว?
+            เพราะ 6 fields ในแถวเดียวแคบเกินไปอ่านยาก
+          -->
+
+          <div class="form-group">
+            <!--
+              <div class="form-group"> ห่อ label + input ไว้ด้วยกัน
+              ทำให้ CSS จัดการ label กับ input เป็นคู่ได้ง่ายกว่า
+            -->
+            <label for="title">ชื่องาน *</label>
+            <!--
+              <label> คือข้อความที่อธิบาย input ด้านล่าง
+              for="title" เชื่อม label กับ input ที่มี id="title"
+              ทำไมต้องใช้ for?
+              เมื่อผู้ใช้คลิก label cursor จะไปอยู่ใน input นั้นเลย
+              และ screen reader จะอ่าน label เมื่อ focus ที่ input
+            -->
+            <input
+              type="text"
+              id="title"
+              placeholder="เช่น ทำโจทย์คณิต บท 5"
+              required
+            />
+            <!--
+              type="text" — รับข้อความทั่วไป
+              id="title" — JavaScript ใช้อ่านค่าที่ผู้ใช้พิมพ์
+              placeholder — ข้อความตัวอย่างที่แสดงเมื่อยังไม่ได้พิมพ์
+              required — browser จะไม่ยอม submit ถ้า field นี้ว่างเปล่า
+            -->
+          </div>
+
+          <div class="form-group">
+            <label for="subject">วิชา *</label>
+            <input
+              type="text"
+              id="subject"
+              placeholder="เช่น คณิตศาสตร์"
+              required
+            />
+          </div>
+        </div>
+
+
+        <!-- ─── Row 2: Deadline + Priority + Status ──────────── -->
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="deadline">วันกำหนดส่ง *</label>
+            <input type="date" id="deadline" required />
+            <!--
+              type="date" — browser แสดง date picker อัตโนมัติ
+              ผู้ใช้เลือกวันได้โดยไม่ต้องพิมพ์เอง
+              ค่าที่ได้จะเป็น format YYYY-MM-DD เสมอ
+            -->
+          </div>
+
+          <div class="form-group">
+            <label for="priority">ความสำคัญ</label>
+            <select id="priority">
+              <!--
+                <select> คือ dropdown menu
+                ผู้ใช้เลือกได้แค่ค่าที่กำหนดไว้ — ต่างจาก input type="text"
+                ทำไมใช้ select ไม่ใช้ input?
+                เพราะเราต้องการให้ค่าเป็นแค่ High, Medium, หรือ Low เท่านั้น
+                ถ้าใช้ input ผู้ใช้อาจพิมพ์ "high" หรือ "สูง" ซึ่งต่างกัน
+              -->
+              <option value="High">สูง (High)</option>
+              <!--
+                value="High" คือค่าที่ JavaScript จะได้รับ
+                ข้อความ "สูง (High)" คือสิ่งที่ผู้ใช้เห็นใน dropdown
+                ทำไมแยก value กับข้อความ?
+                เพราะเก็บ "High" ใน JSON แต่แสดง "สูง" ให้ผู้ใช้เห็น
+              -->
+              <option value="Medium" selected>กลาง (Medium)</option>
+              <!--
+                selected — ทำให้ตัวเลือกนี้เป็นค่า default
+                ผู้ใช้เปิดหน้ามาครั้งแรกจะเห็น "กลาง (Medium)" ถูกเลือกไว้แล้ว
+              -->
+              <option value="Low">ต่ำ (Low)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">สถานะ</label>
+            <select id="status">
+              <option value="To Do" selected>ยังไม่เริ่ม</option>
+              <option value="In Progress">กำลังทำ</option>
+              <option value="Done">เสร็จแล้ว</option>
+            </select>
+          </div>
+
+        </div>
+
+
+        <!-- ─── Row 3: Note (full width) ──────────────────────── -->
+        <div class="form-group">
+          <!--
+            form-group เดี่ยวๆ ไม่ได้อยู่ใน form-row
+            CSS จะทำให้มันยืดเต็มความกว้าง (ต่างจาก Row 1 และ 2)
+            ทำไม note ถึงเป็น full width?
+            เพราะ note อาจพิมพ์ยาว — ต้องการพื้นที่มากกว่า fields อื่น
+          -->
+          <label for="note">หมายเหตุ</label>
+          <textarea
+            id="note"
+            rows="2"
+            placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)"
+          ></textarea>
+          <!--
+            <textarea> ต่างจาก <input type="text"> ตรงที่ปรับขนาดได้
+            rows="2" กำหนดความสูงเริ่มต้นเป็น 2 บรรทัด
+            ผู้ใช้ดึงขอบล่างเพื่อขยายได้ (CSS กำหนดด้วย resize: vertical)
+          -->
+        </div>
+
+
+        <!-- ─── Buttons ──────────────────────────────────────── -->
+        <div class="form-buttons">
+
+          <button type="submit" id="submit-btn">เพิ่มงาน</button>
+          <!--
+            type="submit" — เมื่อคลิกจะ trigger event "submit" ของ <form>
+            JavaScript จะรับ event นี้ (Week 2)
+            id="submit-btn" — JavaScript เปลี่ยนข้อความเป็น "อัปเดต" ตอน Edit mode
+          -->
+
+          <button type="button" id="cancel-btn" class="hidden" onclick="cancelEdit()">
+            ยกเลิก
+          </button>
+          <!--
+            type="button" — ไม่ทำ submit form เมื่อคลิก (ต่างจาก type="submit")
+            ทำไมต้องระบุ type="button"?
+            เพราะถ้าไม่ระบุ browser จะ default เป็น type="submit"
+            แล้วปุ่มยกเลิกจะ submit form โดยไม่ตั้งใจ
+
+            class="hidden" — CSS มี .hidden { display: none; }
+            ทำให้ปุ่มนี้ซ่อนอยู่ตอนเริ่ม
+            JavaScript จะเอา class นี้ออกเมื่อเข้า Edit mode (Week 3)
+
+            onclick="cancelEdit()" — เรียกฟังก์ชัน cancelEdit() ใน app.js
+          -->
+
+        </div>
+
+      </form>
+    </section>
+
+
+    <!-- ───────────────────────────────────────────────────────
+      TASK LIST SECTION
+    ──────────────────────────────────────────────────────────── -->
+    <section class="tasks-section">
+
+      <h2 class="section-title">รายการงาน</h2>
+
+      <div id="task-list">
+        <!--
+          id="task-list" — JavaScript จะใส่ task cards เข้ามาในนี้ (Week 3)
+          ตอนนี้ว่างเปล่า — เพราะยังไม่มี JavaScript ที่ดึงข้อมูลมาแสดง
+          ทำไมใช้ id ไม่ใช้ class?
+          เพราะมีแค่อันเดียวในหน้า และ JavaScript ต้องหาให้เจอเร็ว
+        -->
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="app.js"></script>
+  <!--
+    เชื่อมต่อไฟล์ JavaScript
+    ทำไมต้องวางไว้ท้าย <body> ไม่ใช้ใน <head>?
+    เพราะ JavaScript ต้องการใช้ elements ข้างบน (เช่น id="task-list")
+    ถ้าวางใน <head> script จะรันก่อน elements สร้างเสร็จ
+    แล้ว document.getElementById("task-list") จะได้ null
+  -->
+
+</body>
+</html>

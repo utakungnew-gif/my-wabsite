@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1696000000001",
+    "title": "ทำโจทย์ Integration",
+    "subject": "คณิตศาสตร์",
+    "status": "In Progress",
+    "deadline": "2025-10-15",
+    "note": "ทำบท 5 หน้า 120-135",
+    "priority": "High",
+    "createdAt": "2025-10-01T09:00:00.000Z"
+  },
+  {
+    "id": "1696000000002",
+    "title": "อ่าน Cell Biology",
+    "subject": "ชีววิทยา",
+    "status": "To Do",
+    "deadline": "2025-10-20",
+    "note": "",
+    "priority": "Medium",
+    "createdAt": "2025-10-01T10:00:00.000Z"
+  },
+  {
+    "id": "1696000000003",
+    "title": "เขียน Essay เรื่อง Climate Change",
+    "subject": "ภาษาอังกฤษ",
+    "status": "Done",
+    "deadline": "2025-10-10",
+    "note": "ส่งแล้ว",
+    "priority": "Low",
+    "createdAt": "2025-10-01T11:00:00.000Z"
+  },
+  {
+    "id": "1774848627075",
+    "title": "Test Task",
+    "subject": "Test",
+    "status": "To Do",
+    "deadline": "2025-12-01",
+    "note": "",
+    "priority": "Medium",
+    "createdAt": "2026-03-30T05:30:27.075Z"
+  }
+]
